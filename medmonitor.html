@@ -7,14 +7,15 @@
 <meta name="description" content="Project breakdown: MedMonitor Intelligence, an iOS app for cardiovascular risk prediction with privacy-by-design security.">
 <style>
   :root {
-    --bg: #0d1117;
-    --bg-alt: #111823;
-    --card: #111823;
-    --border: #1f2a37;
-    --text: #dbe2ea;
-    --text-dim: #7c8a9c;
-    --accent: #4fd1c5;
-    --accent-dim: #2c5f5a;
+    --bg: #151326;
+    --bg-alt: #1c1934;
+    --card: #1c1934;
+    --border: #322c54;
+    --text: #eceaf7;
+    --text-dim: #a19cc2;
+    --accent: #e0407a;
+    --accent-blue: #4a6fc4;
+    --accent-dim: #7a2f52;
     --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -79,6 +80,30 @@
   .hero-block {
     padding-top: 1rem;
   }
+  .hero-media {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  .hero-logo {
+    width: 100%;
+    border-radius: 12px;
+    background: #151029;
+    padding: 1rem;
+  }
+  .hero-screenshot {
+    width: 100%;
+    max-width: 220px;
+    justify-self: center;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+  @media (max-width: 650px) {
+    .hero-media { grid-template-columns: 1fr; }
+    .hero-screenshot { max-width: 180px; }
+  }
   .eyebrow {
     font-family: var(--mono);
     color: var(--accent);
@@ -127,8 +152,8 @@
     color: #04120a;
     font-weight: 700;
   }
-  .btn-solid:hover { background: #5dffb4; text-decoration: none; }
-  .btn-outline:hover { background: rgba(79,209,197,0.08); text-decoration: none; }
+  .btn-solid:hover { background: #ff6a9c; text-decoration: none; }
+  .btn-outline:hover { background: rgba(224,64,122,0.08); text-decoration: none; }
 
   h2.section-title {
     font-family: var(--mono);
@@ -237,6 +262,10 @@
 </section>
 
 <section class="hero-block">
+  <div class="hero-media">
+    <img class="hero-logo" src="assets/medmonitor-logo.png" alt="MedMonitor Intelligence logo">
+    <img class="hero-screenshot" src="assets/medmonitor-screenshot.png" alt="MedMonitor Intelligence sign-in screen">
+  </div>
   <div class="eyebrow">Project breakdown</div>
   <h1>MedMonitor Intelligence</h1>
   <p class="lede">
@@ -355,7 +384,7 @@
   <div class="socials">
     <a href="https://github.com/charlottecuff" target="_blank" rel="noopener">GitHub</a>
     <a href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:charlotte.a.cuff@gmail.com">Email</a>
+    <a href="mailto:charlotte.a.cuff@outlook.com">Email</a>
   </div>
   <p>&copy; 2026 Charlotte Cuff. Built with HTML &amp; CSS.</p>
 </footer>
