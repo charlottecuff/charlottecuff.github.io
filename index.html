@@ -263,6 +263,16 @@
   }
 
   .current-project-card { max-width: 700px; }
+  .building-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 760px) { .building-grid { grid-template-columns: 1fr; } }
+  .building-grid .card p.desc { flex-grow: 0; }
+  .building-grid .card .tags { margin-top: auto; }
+  .current-project-status.status-next { color: var(--text-dim); }
+  .current-project-status.status-next .status-dot { background: var(--text-dim); box-shadow: none; }
   .current-project-status {
     display: inline-flex;
     align-items: center;
@@ -430,32 +440,53 @@
 </div>
 <section id="current-project">
   <h2 class="section-title">currently building</h2>
-  <p class="section-sub">What I'm working on right now, building directly on my cloud computing module.</p>
+  <p class="section-sub">What I'm working on right now, and what comes next.</p>
 
-  <div class="card current-project-card">
-    <div class="current-project-status"><span class="status-dot"></span> In progress</div>
-    <h3>Cloud Misconfiguration Detector</h3>
-    <p class="desc">
-      A Cloud Security Posture Management tool for AWS. I'm using Terraform to deploy a small set of
-      cloud resources — a storage bucket, an IAM role, and a VM — deliberately configured with common
-      real-world misconfigurations: a public bucket, an over-permissive IAM policy, unencrypted storage,
-      and an open security group.
-    </p>
-    <p class="desc">
-      I'm scanning the Terraform configuration with Checkov to catch and document each issue, and writing
-      my own Python script to parse the configs and flag the same misconfigurations independently —
-      applying the same algorithmic, data-driven approach from my MedMonitor risk-prediction work to
-      cloud risk detection.
-    </p>
-    <div class="tags">
-      <span class="tag">Terraform</span>
-      <span class="tag">AWS</span>
-      <span class="tag">Checkov</span>
-      <span class="tag">Python</span>
-      <span class="tag">IAM</span>
+  <div class="building-grid">
+    <div class="card">
+      <div class="current-project-status"><span class="status-dot"></span> In progress</div>
+      <h3>SOC Detection Lab</h3>
+      <p class="desc">
+        A home security operations lab built in UTM. Windows (with Sysmon) and Ubuntu endpoints send
+        their logs to a Wazuh SIEM, and I attack them from Kali Linux on an isolated network.
+      </p>
+      <p class="desc">
+        For each attack, such as SSH brute force, network scanning, malicious PowerShell or persistence
+        via scheduled tasks, I check what the SIEM detects, write custom rules for what it misses, and
+        document a full SOC-style investigation mapped to MITRE ATT&amp;CK.
+      </p>
+      <div class="tags">
+        <span class="tag">Wazuh</span>
+        <span class="tag">SIEM</span>
+        <span class="tag">Sysmon</span>
+        <span class="tag">Kali Linux</span>
+        <span class="tag">MITRE ATT&amp;CK</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/charlottecuff/soc-detection-lab" target="_blank" rel="noopener">GitHub →</a>
+      </div>
     </div>
-    <div class="card-links">
-      <a href="https://github.com/charlottecuff" target="_blank" rel="noopener">GitHub →</a>
+
+    <div class="card">
+      <div class="current-project-status status-next"><span class="status-dot"></span> Up next</div>
+      <h3>Cloud Misconfiguration Detector</h3>
+      <p class="desc">
+        A planned Cloud Security Posture Management project for AWS. I will deploy deliberately
+        misconfigured resources with Terraform (a public storage bucket, an over-permissive IAM policy,
+        unencrypted storage and an open security group), scan them with Checkov, and write my own
+        Python scanner to flag the same issues independently.
+      </p>
+      <p class="desc">
+        Each finding will be mapped to CIS AWS Foundations Benchmark and ISO 27001 controls, with a
+        risk rating and recommended fix, the way a GRC team would report it.
+      </p>
+      <div class="tags">
+        <span class="tag">AWS</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">Checkov</span>
+        <span class="tag">Python</span>
+        <span class="tag">CIS / ISO 27001</span>
+      </div>
     </div>
   </div>
 </section>
@@ -527,23 +558,6 @@
         <span class="tag">Linux</span>
         <span class="tag">SQL</span>
         <span class="tag">Python</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="current-project-status"><span class="status-dot"></span> Building</div>
-      <h3>Detection Lab</h3>
-      <p class="desc">
-        A virtual lab that sends logs from a virtual machine to a SIEM, with simulated attacks
-        from Kali Linux and the resulting alerts mapped to MITRE ATT&amp;CK techniques.
-      </p>
-      <div class="tags">
-        <span class="tag">SIEM</span>
-        <span class="tag">MITRE ATT&amp;CK</span>
-        <span class="tag">Kali Linux</span>
-      </div>
-      <div class="card-links">
-        <a href="https://github.com/charlottecuff/soc-detection-lab" target="_blank" rel="noopener">GitHub →</a>
       </div>
     </div>
 
