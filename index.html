@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Charlotte Cuff | Cyber Security Portfolio</title>
 <meta name="description" content="Portfolio of cyber security and secure software development projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0d1117;
-    --bg-alt: #111823;
-    --card: #111823;
-    --border: #1f2a37;
-    --text: #dbe2ea;
-    --text-dim: #7c8a9c;
-    --accent: #4fd1c5;
-    --accent-dim: #2c5f5a;
+    /* Brand blues, matching the LinkedIn banner */
+    --brand: #0A66C2;
+    --brand-light: #54AAFF;
+    --bg: #081526;
+    --bg-alt: #0c1d33;
+    --card: #0e2038;
+    --border: #1b355a;
+    --text: #e8f0fa;
+    --text-dim: #a3b8d1;
+    --accent: #54AAFF;
+    --accent-dim: #2b5f96;
+    --heading: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +39,7 @@
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
-    background: rgba(11,15,20,0.9);
+    background: rgba(8,21,38,0.92);
     backdrop-filter: blur(6px);
     z-index: 10;
   }
@@ -68,10 +75,53 @@
     padding: 4rem 1.5rem;
   }
 
+  /* Full-width blue band styled after the LinkedIn banner */
+  .hero-band {
+    background-color: var(--brand);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%2354AAFF' stroke-width='2' opacity='0.55'%3E%3Cpath d='M0 40h120l40 40h80'/%3E%3Cpath d='M0 70h90l30 30h60'/%3E%3Cpath d='M30 420V300l40-40V200'/%3E%3Cpath d='M60 420V320l30-30v-40'/%3E%3Ccircle cx='240' cy='80' r='4'/%3E%3Ccircle cx='180' cy='100' r='4'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%2354AAFF' stroke-width='2' opacity='0.55'%3E%3Cpath d='M420 380H300l-40-40h-80'/%3E%3Cpath d='M420 350H330l-30-30h-60'/%3E%3Cpath d='M390 0v120l-40 40v60'/%3E%3Cpath d='M360 0v100l-30 30v40'/%3E%3Ccircle cx='180' cy='340' r='4'/%3E%3Ccircle cx='240' cy='320' r='4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left top, right bottom;
+    color: #fff;
+  }
   .hero {
     padding-top: 5rem;
-    padding-bottom: 1rem;
+    padding-bottom: 4rem;
+    text-align: center;
   }
+  .hero .name-row { justify-content: center; }
+  .hero h1 {
+    font-family: var(--heading);
+    font-weight: 800;
+    color: #fff;
+  }
+  .hero .degree {
+    font-family: var(--heading);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    border-top: 2px solid rgba(255,255,255,0.75);
+    display: inline-block;
+    padding-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .hero .tagline {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 1.25rem;
+  }
+  .hero p { margin-left: auto; margin-right: auto; color: rgba(255,255,255,0.88); }
+  .hero .tags, .hero .btn-row { justify-content: center; }
+  .hero .tag { color: #fff; border-color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.08); }
+  .hero .headshot { border-color: #fff; }
+  .hero .btn-outline { color: #fff; border-color: rgba(255,255,255,0.8); }
+  .hero .btn-outline:hover { background: rgba(255,255,255,0.12); }
+  .hero .btn-solid { background: #fff; color: var(--brand); border-color: #fff; }
+  .hero .btn-solid:hover { background: #e6f1ff; }
   .hero .eyebrow {
     font-family: var(--mono);
     color: var(--accent);
@@ -99,7 +149,7 @@
     flex-shrink: 0;
   }
   @media (max-width: 500px) {
-    .name-row { flex-direction: column; align-items: flex-start; }
+    .name-row { flex-direction: column; align-items: center; }
     .headshot { width: 72px; height: 72px; }
   }
   .hero p {
@@ -129,24 +179,32 @@
     cursor: pointer;
   }
   .btn-solid {
-    background: var(--accent);
-    color: #04120a;
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
     font-weight: 700;
   }
-  .btn-solid:hover { background: #5dffb4; text-decoration: none; }
+  .btn-solid:hover { background: #0b74dc; text-decoration: none; }
   .btn-outline {
     color: var(--accent);
   }
-  .btn-outline:hover { background: rgba(57,255,157,0.08); text-decoration: none; }
+  .btn-outline:hover { background: rgba(84,170,255,0.1); text-decoration: none; }
 
   h2.section-title {
-    font-family: var(--mono);
-    font-size: 1.5rem;
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: 1.6rem;
+    text-transform: capitalize;
     margin-bottom: 0.5rem;
   }
-  h2.section-title::before {
-    content: "// ";
-    color: var(--accent-dim);
+  h2.section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 0.5rem;
+    background: var(--brand-light);
+    border-radius: 2px;
   }
   .section-sub {
     color: var(--text-dim);
@@ -221,7 +279,7 @@
     height: 7px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 3px rgba(79, 209, 197, 0.15);
+    box-shadow: 0 0 0 3px rgba(84, 170, 255, 0.2);
   }
 
   .skills-grid {
@@ -257,7 +315,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(6, 9, 13, 0.75);
+    background: rgba(4, 12, 24, 0.78);
     backdrop-filter: blur(3px);
     align-items: center;
     justify-content: center;
@@ -309,7 +367,10 @@
   }
 
   @media (max-width: 600px) {
-    nav ul { gap: 1rem; }
+    nav { flex-wrap: wrap; gap: 0.5rem; }
+    nav ul { gap: 1rem; flex-wrap: wrap; }
+    .hero .degree { font-size: 1rem; }
+    .hero-band { background-size: 260px, 260px; }
     section { padding: 3rem 1.25rem; }
   }
 </style>
@@ -328,19 +389,13 @@
   </nav>
 </header>
 
+<div class="hero-band">
 <section class="hero" id="top">
-  <!--<div class="tags hero-os"><span class="tag">Linux</span></div>
-  <div class="tags hero-os"><span class="tag">Windows</span></div>
-    <div class="tags hero-os"><span class="tag">MacOS</span></div>-->
-  <div class="eyebrow"></div>
   <div class="name-row">
-    <img class="headshot" src="headshot.jpg" alt="Charlotte Cuff">
-    <h1>Charlotte Cuff </h1>
-     
+    <h1>Charlotte Cuff</h1>
   </div>
-  <h2 style="color: var(--accent);"> BSc in Mathematics and Computer Science 2.1</h2>
-  <h3> Building towards a career in cybersecurity</h3>
-  <p></p>
+  <div class="degree">BSc Mathematics and Computer Science (2:1)</div>
+  <div class="tagline">Cyber Security Graduate &middot; Seeking Entry-Level SOC / GRC Roles</div>
   <p>
     My work combines software engineering, machine learning and security principles to build systems that are both intelligent and resilient. I am particularly interested in application security, cloud security and protecting sensitive data within critical sectors such as healthcare.
      I am a recent graduate dedicated to developing robust, 
@@ -366,10 +421,11 @@
   <div class="btn-row">
     <a class="btn btn-solid" href="#projects">View Projects</a>
     <button class="btn btn-outline" type="button" onclick="openAboutModal()">About Me</button>
-    <a class="btn btn-outline" href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn Profile</a>
+    <a class="btn btn-outline" href="https://www.linkedin.com/in/charlotte-a-cuff" target="_blank" rel="noopener">LinkedIn Profile</a>
     <a class="btn btn-outline" href="https://github.com/charlottecuff" target="_blank" rel="noopener">GitHub Profile</a>
   </div>
 </section>
+</div>
 <section id="current-project">
   <h2 class="section-title">currently building</h2>
   <p class="section-sub">What I'm working on right now, building directly on my cloud computing module.</p>
@@ -458,56 +514,66 @@
         <span class="tag">Data Privacy</span>
       </div>
       <div class="card-links">
-        <a href="https://github.com/charlottecuff/COMP30151_smart_patient_monitoring" target="_blank" rel="noopener">GitHub →</a>
         <a href="medmonitor.html">Project Breakdown →</a>
       </div>
     </div>
 
     <div class="card">
-      <h3>Project Name Two</h3>
+      <h3>Cloud Load Balancer &amp; Distributed File Storage</h3>
       <p class="desc">
-        One or two sentences describing the project — what problem it solves, what you built,
-        and the outcome or key learning.
+        A simulated cloud file-storage platform: a JavaFX desktop client and a Docker Compose
+        environment with a MySQL database and four file-storage containers, plus a queue-based
+        traffic scheduler that simulates network latency. Passwords are protected with salted
+        PBKDF2 hashing and access is role-based. The README includes my own security review,
+        covering a command-injection risk, a shared salt and hardcoded credentials, with fixes.
       </p>
       <div class="tags">
-        <span class="tag">C</span>
-        <span class="tag">Reverse Engineering</span>
+        <span class="tag">Java</span>
+        <span class="tag">JavaFX</span>
+        <span class="tag">Docker</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">PBKDF2</span>
+        <span class="tag">Code Review</span>
       </div>
       <div class="card-links">
-        <a href="#" target="_blank" rel="noopener">GitHub →</a>
-        <a href="#" target="_blank" rel="noopener">Project Breakdown →</a>
+        <a href="https://github.com/charlottecuff/distributed-file-storage-load-balancer" target="_blank" rel="noopener">GitHub →</a>
       </div>
     </div>
 
     <div class="card">
-      <h3>Project Name Three</h3>
+      <h3>myNTU Timetabling System</h3>
       <p class="desc">
-        One or two sentences describing the project — what problem it solves, what you built,
-        and the outcome or key learning.
+        A C++ console application modelled on the NTU student timetable, with separate admin and
+        student roles backed by a MySQL database. It is built around an object-oriented inheritance
+        hierarchy, input validation and parameterised queries. My security review in the README identifies plaintext
+        password storage and SQL injection through dynamically named tables.
       </p>
       <div class="tags">
-        <span class="tag">Web Security</span>
-        <span class="tag">OWASP</span>
+        <span class="tag">C++</span>
+        <span class="tag">OOP</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">SQL Injection</span>
+        <span class="tag">Access Control</span>
       </div>
       <div class="card-links">
-        <a href="#" target="_blank" rel="noopener">GitHub →</a>
-        
+        <a href="https://github.com/charlottecuff/cpp-timetable-scheduling-app" target="_blank" rel="noopener">GitHub →</a>
       </div>
     </div>
 
     <div class="card">
-      <h3>Project Name Four</h3>
+      <h3>Flight Checker</h3>
       <p class="desc">
-        One or two sentences describing the project — what problem it solves, what you built,
-        and the outcome or key learning.
+        A Python application that loads flight data from CSV files and lets users display,
+        search and filter flights by number, origin, airline or aircraft, estimate arrival
+        times, and see which flights are due within the hour.
       </p>
       <div class="tags">
-        <span class="tag">CTF</span>
-        <span class="tag">Cryptography</span>
+        <span class="tag">Python</span>
+        <span class="tag">CSV</span>
+        <span class="tag">Data Processing</span>
       </div>
       <div class="card-links">
-        <a href="#" target="_blank" rel="noopener">GitHub →</a>
-        <a href="#" target="_blank" rel="noopener">Project Breakdown →</a>
+        <a href="https://github.com/charlottecuff/flight-checker-python" target="_blank" rel="noopener">GitHub →</a>
       </div>
     </div>
   </div>
@@ -515,7 +581,7 @@
 
 <section id="skills">
   <h2 class="section-title">skills</h2>
-  <p class="section-sub">Tools and areas of knowledge — adjust to match your actual experience.</p>
+  <p class="section-sub">Tools and areas of knowledge from my degree and projects.</p>
 
   <div class="skills-grid">
     <div class="skill-group">
@@ -563,7 +629,7 @@
   <p class="section-sub">Let's talk about opportunities in cyber security.</p>
   <div class="btn-row">
     <a class="btn btn-solid" href="mailto:charlotte.a.cuff@gmail.com">Email Me</a>
-    <a class="btn btn-outline" href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn-outline" href="https://www.linkedin.com/in/charlotte-a-cuff" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn btn-outline" href="https://github.com/charlottecuff" target="_blank" rel="noopener">GitHub</a>
   </div>
 </section>
@@ -571,7 +637,7 @@
 <footer>
   <div class="socials">
     <a href="https://github.com/charlottecuff" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/charlotte-a-cuff" target="_blank" rel="noopener">LinkedIn</a>
     <a href="mailto:charlotte.a.cuff@gmail.com">Email</a>
   </div>
   <p>&copy; 2026 Charlotte Cuff. Built with HTML &amp; CSS.</p>

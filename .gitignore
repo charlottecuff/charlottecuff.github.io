@@ -1,0 +1,4 @@
+.DS_Store
+# Personal photos: never publish
+headshot*.jpg
+assets/headshot*.jpg
