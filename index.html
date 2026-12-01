@@ -604,6 +604,29 @@
     </div>
 
     <div class="card">
+      <h3>CycleNest: Cloud REST API</h3>
+      <p class="desc">
+        A Java REST API for renting bikes and equipment, using MongoDB Atlas for storage, RabbitMQ
+        for asynchronous logging and the OSRM routing service for real road distances, all
+        containerised with Docker. I load-tested it with Apache JMeter and optimised the slowest
+        query. Before publishing, I found a database password in my own Git history, rotated it,
+        purged it from every commit and moved it to an environment variable.
+      </p>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">REST</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">RabbitMQ</span>
+        <span class="tag">Docker</span>
+        <span class="tag">JMeter</span>
+        <span class="tag">Secrets Management</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/charlottecuff/cyclenest-rest-api" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="card">
       <h3>Cloud Load Balancer &amp; Distributed File Storage</h3>
       <p class="desc">
         A simulated cloud file-storage platform: a JavaFX desktop client and a Docker Compose
