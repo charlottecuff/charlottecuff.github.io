@@ -13,6 +13,7 @@
     /* Brand blues, matching the LinkedIn banner */
     --brand: #0A66C2;
     --brand-light: #54AAFF;
+    --green: #91E71E;
     --bg: #081526;
     --bg-alt: #0c1d33;
     --card: #0e2038;
@@ -75,53 +76,81 @@
     padding: 4rem 1.5rem;
   }
 
-  /* Full-width blue band styled after the LinkedIn banner */
+  /* Hero banner: dark navy like the rest of the site, lifted with blue and green glows */
   .hero-band {
-    background-color: var(--brand);
+    background-color: #0a1a30;
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%2354AAFF' stroke-width='2' opacity='0.55'%3E%3Cpath d='M0 40h120l40 40h80'/%3E%3Cpath d='M0 70h90l30 30h60'/%3E%3Cpath d='M30 420V300l40-40V200'/%3E%3Cpath d='M60 420V320l30-30v-40'/%3E%3Ccircle cx='240' cy='80' r='4'/%3E%3Ccircle cx='180' cy='100' r='4'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%2354AAFF' stroke-width='2' opacity='0.55'%3E%3Cpath d='M420 380H300l-40-40h-80'/%3E%3Cpath d='M420 350H330l-30-30h-60'/%3E%3Cpath d='M390 0v120l-40 40v60'/%3E%3Cpath d='M360 0v100l-30 30v40'/%3E%3Ccircle cx='180' cy='340' r='4'/%3E%3Ccircle cx='240' cy='320' r='4'/%3E%3C/svg%3E");
+      radial-gradient(ellipse 55% 70% at 18% 50%, rgba(145,231,30,0.13), transparent 70%),
+      radial-gradient(ellipse 60% 80% at 85% 20%, rgba(10,102,194,0.35), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%2354AAFF' stroke-width='2' opacity='0.22'%3E%3Cpath d='M420 380H300l-40-40h-80'/%3E%3Cpath d='M420 350H330l-30-30h-60'/%3E%3Cpath d='M390 0v120l-40 40v60'/%3E%3Cpath d='M360 0v100l-30 30v40'/%3E%3Ccircle cx='180' cy='340' r='4'/%3E%3Ccircle cx='240' cy='320' r='4'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: left top, right bottom;
+    background-position: center, center, right bottom;
+    border-bottom: 1px solid var(--border);
+    position: relative;
     color: #fff;
   }
-  .hero {
-    padding-top: 5rem;
-    padding-bottom: 4rem;
-    text-align: center;
+  .hero-band::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), var(--brand-light) 60%, transparent);
   }
-  .hero .name-row { justify-content: center; }
+  .hero {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero-visual img {
+    width: 100%;
+    max-width: 420px;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 18px 40px rgba(145,231,30,0.18));
+  }
+  .hero .eyebrow-green {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.75rem;
+  }
   .hero h1 {
     font-family: var(--heading);
     font-weight: 800;
     color: #fff;
+    margin-bottom: 0.5rem;
   }
   .hero .degree {
     font-family: var(--heading);
     font-weight: 600;
-    font-size: 1.15rem;
+    font-size: 1rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #fff;
-    border-top: 2px solid rgba(255,255,255,0.75);
-    display: inline-block;
-    padding-top: 1rem;
-    margin-bottom: 0.5rem;
+    color: var(--brand-light);
+    margin-bottom: 0.4rem;
   }
   .hero .tagline {
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: #fff;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
   }
-  .hero p { margin-left: auto; margin-right: auto; color: rgba(255,255,255,0.88); }
-  .hero .tags, .hero .btn-row { justify-content: center; }
-  .hero .tag { color: #fff; border-color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.08); }
-  .hero .headshot { border-color: #fff; }
-  .hero .btn-outline { color: #fff; border-color: rgba(255,255,255,0.8); }
-  .hero .btn-outline:hover { background: rgba(255,255,255,0.12); }
-  .hero .btn-solid { background: #fff; color: var(--brand); border-color: #fff; }
-  .hero .btn-solid:hover { background: #e6f1ff; }
+  .hero p { color: var(--text-dim); font-size: 1rem; margin-bottom: 1.5rem; }
+  .hero .tags { margin-bottom: 1.5rem; }
+  .hero .btn-row { gap: 0.75rem; }
+  .hero .btn { padding: 0.6rem 1.1rem; font-size: 0.88rem; }
+  .hero .btn-solid { background: var(--green); color: #0a1a30; border-color: var(--green); }
+  .hero .btn-solid:hover { background: #a6f53a; }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; text-align: center; }
+    .hero-visual img { max-width: 190px; }
+    .hero .tags, .hero .btn-row { justify-content: center; }
+  }
   .hero .eyebrow {
     font-family: var(--mono);
     color: var(--accent);
@@ -452,7 +481,6 @@
     nav { flex-wrap: wrap; gap: 0.5rem; }
     nav ul { gap: 1rem; flex-wrap: wrap; }
     .hero .degree { font-size: 1rem; }
-    .hero-band { background-size: 260px, 260px; }
     section { padding: 3rem 1.25rem; }
   }
 </style>
@@ -474,17 +502,20 @@
 
 <div class="hero-band">
 <section class="hero" id="top">
+  <div class="hero-visual">
+    <img src="assets/hero-laptop.png" alt="Illustration of a laptop showing a broken padlock and a hooded attacker" width="635" height="501">
+  </div>
+  <div class="hero-text">
+  <div class="eyebrow-green">Cyber Security Graduate</div>
   <div class="name-row">
     <h1>Charlotte Cuff</h1>
   </div>
   <div class="degree">BSc Mathematics and Computer Science (2:1)</div>
-  <div class="tagline">Cyber Security Graduate &middot; Seeking Entry-Level SOC / GRC Roles</div>
+  <div class="tagline">Seeking entry-level SOC and GRC roles</div>
   <p>
-    My work combines software engineering, machine learning and security principles to build systems that are both intelligent and resilient. I am particularly interested in application security, cloud security and protecting sensitive data within critical sectors such as healthcare.
-     I am a recent graduate dedicated to developing robust, 
-     security-driven software solutions. 
-     This portfolio showcases selected academic and personal projects that reflect my approach to identifying threats, 
-     defending against vulnerabilities, and engineering resilient code under real-world conditions.
+    I build secure, data-driven software and I'm particularly interested in protecting sensitive
+    data in critical sectors such as healthcare and finance. This portfolio brings together my
+    projects, the security reviews behind them, and the training I'm doing now.
   </p>
   <div class="tags hero-langs">
     <span class="tag">Python</span>
@@ -507,6 +538,7 @@
     <button class="btn btn-outline" type="button" onclick="openAboutModal()">About Me</button>
     <a class="btn btn-outline" href="https://www.linkedin.com/in/charlotte-a-cuff" target="_blank" rel="noopener">LinkedIn Profile</a>
     <a class="btn btn-outline" href="https://github.com/charlottecuff" target="_blank" rel="noopener">GitHub Profile</a>
+  </div>
   </div>
 </section>
 </div>
