@@ -364,6 +364,34 @@
   }
 
   .current-project-card { max-width: 700px; }
+
+  /* Featured cards: highlighted in the green from the hero illustration */
+  .card.featured {
+    position: relative;
+    border-color: rgba(145,231,30,0.55);
+    box-shadow: 0 0 0 1px rgba(145,231,30,0.12), 0 12px 32px rgba(145,231,30,0.08);
+    background: linear-gradient(180deg, rgba(145,231,30,0.06), transparent 40%), var(--card);
+  }
+  .card.featured:hover { border-color: var(--green); }
+  .card.featured::before {
+    content: "Featured";
+    position: absolute;
+    top: -11px;
+    right: 16px;
+    background: var(--green);
+    color: #0a1a30;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.55rem;
+    border-radius: 4px;
+  }
+  .card.featured .tag { color: var(--green); border-color: rgba(145,231,30,0.45); }
+  .card.featured .card-links a { color: var(--green); }
+  .card.featured .current-project-status { color: var(--green); }
+  .card.featured .status-dot { background: var(--green); box-shadow: 0 0 0 3px rgba(145,231,30,0.2); }
   .building-grid {
     display: grid;
     grid-template-columns: 1.3fr 1fr;
@@ -588,7 +616,7 @@
   <p class="section-sub">The project I am currently developing, and the one planned next.</p>
 
   <div class="building-grid">
-    <div class="card">
+    <div class="card featured">
       <div class="current-project-status"><span class="status-dot"></span> In progress</div>
       <h3>SOC Detection Lab</h3>
       <p class="desc">
@@ -674,7 +702,7 @@
   <p class="section-sub">Professional training, certifications and practical labs currently in progress.</p>
 
   <div class="grid">
-    <div class="card">
+    <div class="card featured">
       <div class="current-project-status"><span class="status-dot"></span> In progress</div>
       <h3>TryHackMe: SOC Level 1</h3>
       <p class="desc">
@@ -728,7 +756,7 @@
   <p class="section-sub">Academic and personal projects demonstrating security, software engineering and data skills.</p>
 
   <div class="grid">
-    <div class="card">
+    <div class="card featured">
       <h3>MedMonitor Intelligence</h3>
       <p class="desc">
           MedMonitor Intelligence, an iOS app for advanced cardiovascular risk assessment, 
