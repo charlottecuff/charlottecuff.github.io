@@ -192,10 +192,82 @@
 
   h2.section-title {
     font-family: var(--heading);
-    font-weight: 700;
-    font-size: 1.6rem;
-    text-transform: capitalize;
+    font-weight: 800;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    line-height: 1.15;
     margin-bottom: 0.5rem;
+  }
+  h2.section-title .accent { color: var(--brand-light); }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.6rem;
+  }
+  .kicker::after {
+    content: "";
+    height: 1px;
+    width: 80px;
+    background: var(--border);
+  }
+
+  /* Icon tile grids (overview and focus areas) */
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 820px) { .tile-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .tile-grid { grid-template-columns: 1fr; } }
+  .tile {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem 1.3rem;
+    color: var(--text);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  a.tile:hover {
+    border-color: var(--brand-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(10,102,194,0.25);
+    text-decoration: none;
+  }
+  .tile svg {
+    width: 34px;
+    height: 34px;
+    stroke: var(--brand-light);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 0.9rem;
+  }
+  .tile h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+  .tile p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.5; }
+  .explore-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .explore-row::before, .explore-row::after {
+    content: "";
+    height: 1px;
+    width: 60px;
+    background: var(--border);
   }
   h2.section-title::after {
     content: "";
@@ -394,7 +466,7 @@
       <li><a href="#" onclick="openAboutModal(); return false;">About</a></li>
       <li><a href="#learning">Learning</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
+      <li><a href="#skills">Focus</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -438,8 +510,50 @@
   </div>
 </section>
 </div>
+
+<section id="overview">
+  <div class="kicker">Portfolio overview</div>
+  <h2 class="section-title">What's <span class="accent">Inside</span></h2>
+  <p class="section-sub">A complete overview of my work, learning and security journey.</p>
+
+  <div class="tile-grid">
+    <a class="tile" href="#current-project">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <h3>Currently Building</h3>
+      <p>My SOC detection lab, and the cloud project coming next.</p>
+    </a>
+    <a class="tile" href="#learning">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><polyline points="8.2 13.4 7 22 12 19 17 22 15.8 13.4"/></svg>
+      <h3>Learning</h3>
+      <p>TryHackMe SOC Level 1, the Google Cybersecurity Certificate and home labs.</p>
+    </a>
+    <a class="tile" href="#projects">
+      <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <h3>Projects</h3>
+      <p>Degree and personal projects, each with its own security review.</p>
+    </a>
+    <a class="tile" href="#skills">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <h3>Focus Areas</h3>
+      <p>The security skills I'm building, and the evidence behind them.</p>
+    </a>
+    <a class="tile" href="https://github.com/charlottecuff" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <h3>GitHub</h3>
+      <p>Source code, READMEs and the full commit history of my work.</p>
+    </a>
+    <a class="tile" href="#contact">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></svg>
+      <h3>Contact</h3>
+      <p>Get in touch about entry-level SOC and GRC roles.</p>
+    </a>
+  </div>
+  <div class="explore-row">Explore all sections</div>
+</section>
+
 <section id="current-project">
-  <h2 class="section-title">currently building</h2>
+  <div class="kicker">In progress</div>
+  <h2 class="section-title">Currently <span class="accent">Building</span></h2>
   <p class="section-sub">What I'm working on right now, and what comes next.</p>
 
   <div class="building-grid">
@@ -524,7 +638,8 @@
 </div>
 
 <section id="learning">
-  <h2 class="section-title">learning</h2>
+  <div class="kicker">Training &amp; labs</div>
+  <h2 class="section-title">Always <span class="accent">Learning</span></h2>
   <p class="section-sub">Hands-on security training and home labs I'm working through alongside my job search.</p>
 
   <div class="grid">
@@ -577,7 +692,8 @@
 </section>
 
 <section id="projects">
-  <h2 class="section-title">projects</h2>
+  <div class="kicker">Selected work</div>
+  <h2 class="section-title">My <span class="accent">Projects</span></h2>
   <p class="section-sub">Selected work from my degree and personal projects that demonstrate my skills in cyber security and software development.</p>
 
   <div class="grid">
@@ -729,52 +845,47 @@
 </section>
 
 <section id="skills">
-  <h2 class="section-title">skills</h2>
-  <p class="section-sub">Tools and areas of knowledge from my degree and projects.</p>
+  <div class="kicker">Skills &amp; focus</div>
+  <h2 class="section-title">Built for My <span class="accent">Cyber Security Journey</span></h2>
+  <p class="section-sub">From fundamentals to hands-on labs: what I'm building towards, and where you can see the evidence.</p>
 
-  <div class="skills-grid">
-    <div class="skill-group">
-      <h4>Security</h4>
-      <ul>
-        <li>Penetration testing basics</li>
-        <li>Network security &amp; protocols</li>
-        <li>OWASP Top 10 / web app security</li>
-        <li>Vulnerability analysis</li>
-      </ul>
+  <div class="tile-grid">
+    <div class="tile">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <h3>SOC &amp; SIEM</h3>
+      <p>Log analysis, alert triage and MITRE ATT&amp;CK mapping, through TryHackMe SOC Level 1 and the Wazuh detection lab I'm building.</p>
     </div>
-    <div class="skill-group">
-      <h4>Languages</h4>
-      <ul>
-        <li>Python</li>
-        <li>C / C++</li>
-        <li>JavaScript</li>
-        <li>Bash</li>
-      </ul>
+    <div class="tile">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      <h3>Data Protection &amp; GRC</h3>
+      <p>UK GDPR, DPIAs and the NHS DTAC framework, applied to the health data in my MedMonitor app.</p>
     </div>
-    <div class="skill-group">
-      <h4>Tools</h4>
-      <ul>
-        <li>Linux (CLI &amp; administration)</li>
-        <li>Docker &amp; Docker Compose</li>
-        <li>AWS, Terraform &amp; Checkov</li>
-        <li>MySQL &amp; SQLite</li>
-        <li>Git</li>
-      </ul>
+    <div class="tile">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <h3>Secure Development</h3>
+      <p>Salted password hashing, Keychain storage, encryption at rest, role-based access and biometric authentication.</p>
     </div>
-    <div class="skill-group">
-      <h4>Concepts</h4>
-      <ul>
-        <li>Secure software development</li>
-        <li>Cryptography fundamentals</li>
-        <li>Threat modelling</li>
-        <li>CTF challenges</li>
-      </ul>
+    <div class="tile">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3>Security Reviews</h3>
+      <p>Found and fixed a leaked database password and a Firestore access-control flaw in my own projects.</p>
+    </div>
+    <div class="tile">
+      <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      <h3>Cloud &amp; Containers</h3>
+      <p>Docker Compose, MongoDB Atlas, Firebase and REST APIs, with AWS and Terraform next.</p>
+    </div>
+    <div class="tile">
+      <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <h3>Python, Data &amp; Code</h3>
+      <p>Python, SQL and machine learning (LightGBM, scikit-learn, SHAP), plus Linux, Bash, Java, Swift and C++.</p>
     </div>
   </div>
 </section>
 
 <section id="contact">
-  <h2 class="section-title">contact</h2>
+  <div class="kicker">Get in touch</div>
+  <h2 class="section-title">Let's <span class="accent">Talk</span></h2>
   <p class="section-sub">Let's talk about opportunities in cyber security.</p>
   <div class="btn-row">
     <a class="btn btn-solid" href="mailto:charlotte.a.cuff@outlook.com">Email Me</a>
