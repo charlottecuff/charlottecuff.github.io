@@ -244,6 +244,24 @@
     width: 80px;
     background: var(--border);
   }
+  .kicker::before { content: "$"; color: var(--green); font-weight: 700; margin-right: -0.3rem; }
+
+  /* Terminal-style typing for section headings (added by script) */
+  h2.section-title.typing { position: relative; }
+  h2.section-title .ghost { visibility: hidden; }
+  h2.section-title .typed { position: absolute; left: 0; top: 0; }
+  h2.section-title .caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.95em;
+    margin-left: 0.12em;
+    vertical-align: -0.1em;
+    background: var(--green);
+    animation: caret-blink 0.9s steps(1) infinite;
+    transition: opacity 0.4s;
+  }
+  h2.section-title .caret.done { opacity: 0; }
+  @keyframes caret-blink { 50% { background: transparent; } }
 
   /* Icon tile grids (overview and focus areas) */
   .tile-grid {
@@ -975,6 +993,56 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAboutModal();
   });
+
+  // Section headings type out like terminal input the first time they scroll into view.
+  (function () {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    const headings = document.querySelectorAll('section h2.section-title');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        typeOut(entry.target);
+      });
+    }, { threshold: 0.6 });
+
+    headings.forEach((h) => {
+      const text = h.textContent.trim();
+      h.setAttribute('aria-label', text);   // screen readers get the full heading immediately
+      h.classList.add('typing');
+      h.innerHTML = '';
+      const ghost = document.createElement('span');  // reserves space so nothing jumps
+      ghost.className = 'ghost';
+      ghost.textContent = text;
+      ghost.setAttribute('aria-hidden', 'true');
+      const typed = document.createElement('span');
+      typed.className = 'typed';
+      typed.setAttribute('aria-hidden', 'true');
+      const out = document.createElement('span');
+      const caret = document.createElement('span');
+      caret.className = 'caret';
+      typed.append(out, caret);
+      h.append(ghost, typed);
+      h.dataset.text = text;
+      observer.observe(h);
+    });
+
+    function typeOut(h) {
+      const text = h.dataset.text;
+      const out = h.querySelector('.typed span:first-child');
+      const caret = h.querySelector('.caret');
+      let i = 0;
+      const timer = setInterval(() => {
+        out.textContent = text.slice(0, ++i);
+        if (i >= text.length) {
+          clearInterval(timer);
+          setTimeout(() => caret.classList.add('done'), 1600);
+        }
+      }, 55);
+    }
+  })();
 </script>
 
 </body>
