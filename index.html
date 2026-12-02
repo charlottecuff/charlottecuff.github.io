@@ -508,6 +508,49 @@
   }
   .modal-close:hover { color: var(--accent); border-color: var(--accent-dim); }
 
+  /* About pop-up styled as a terminal window */
+  .modal.terminal {
+    padding: 0;
+    background: #06101e;
+    border: 1px solid rgba(145,231,30,0.35);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(145,231,30,0.08), 0 0 40px rgba(145,231,30,0.08);
+    font-family: var(--mono);
+  }
+  .term-bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem;
+    background: #0d1c33;
+    border-bottom: 1px solid var(--border);
+    z-index: 1;
+  }
+  .term-bar .dot { width: 12px; height: 12px; border-radius: 50%; border: none; padding: 0; }
+  .term-bar .dot.red { background: #ff5f57; cursor: pointer; }
+  .term-bar .dot.yellow { background: #febc2e; }
+  .term-bar .dot.green { background: #28c840; }
+  .term-bar .term-title { flex: 1; text-align: center; color: var(--text-dim); font-size: 0.8rem; margin-right: 52px; }
+  .term-body { padding: 1.5rem 1.75rem 2rem; font-size: 0.88rem; line-height: 1.7; }
+  .term-body h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .term-line { color: var(--text); margin-top: 1.1rem; }
+  .term-line:first-of-type { margin-top: 0; }
+  .term-line .user { color: var(--green); }
+  .term-line .path { color: var(--brand-light); }
+  .term-out { color: var(--text-dim); margin: 0.35rem 0 0; white-space: normal; }
+  .term-out strong { color: var(--text); font-weight: 600; }
+  .term-out .hl { color: var(--green); }
+  .term-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    background: var(--green);
+    animation: caret-blink 0.9s steps(1) infinite;
+  }
+  .term-hidden { visibility: hidden; }
+
   footer {
     border-top: 1px solid var(--border);
     padding: 2.5rem 1.5rem;
@@ -683,33 +726,49 @@
 </section>
 
 <div class="modal-overlay" id="about-modal" onclick="if(event.target===this) closeAboutModal()">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
-    <button class="modal-close" type="button" onclick="closeAboutModal()" aria-label="Close">&times;</button>
-    <h2 class="section-title" id="about-modal-title">About</h2>
-    <div class="about-grid">
-      <p>
-       I'm a Mathematics and Computer Science graduate with a strong focus on secure software engineering and applied machine learning.
-       My dissertation, MedMonitor Intelligence, centered on building an iOS app for cardiovascular risk prediction,
-       where security and privacy were foundational. I implemented encrypted local storage, biometric authentication,
-       and privacy-by-design strategies to protect sensitive health data and ensure full compliance with UK GDPR.
+  <div class="modal terminal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="term-bar">
+      <button class="dot red" type="button" onclick="closeAboutModal()" aria-label="Close"></button>
+      <span class="dot yellow" aria-hidden="true"></span>
+      <span class="dot green" aria-hidden="true"></span>
+      <span class="term-title" aria-hidden="true">charlotte@portfolio: ~/about</span>
+    </div>
+    <div class="term-body">
+      <h2 id="about-modal-title">About Charlotte Cuff</h2>
+
+      <div class="term-line"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="cmd">whoami</span></div>
+      <p class="term-out">
+        <strong>Charlotte Cuff</strong>, BSc Mathematics and Computer Science (2:1), Nottingham Trent University.
+        Focused on secure software engineering, data protection and applied machine learning.
       </p>
-      <p>
-      My interest in cybersecurity was sparked while developing MedMonitor Intelligence.
-      Working with realistic healthcare data made me realise what’s truly at stake: as medical records move online,
-      the risk to patient privacy grows, and those most affected are the people whose data we protect.
-      This shifted my mindset—security measures like encryption, credential hashing, and biometric access weren't afterthoughts,
-       but core design decisions from the very beginning. </p>
-      <p>
-       I'm now committed to advancing a career in cybersecurity,
-       with a particular passion for secure application development, cloud security, and leveraging data science to strengthen threat detection.
-       Above all, I want to help defend the critical systems people rely on—especially in healthcare, where the consequences of a breach are measured not just in downtime,
-       but in patient trust and safety. This portfolio brings together the projects I've built so far and those I continue to develop as I grow in this field.
+
+      <div class="term-line"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="cmd">cat background.txt</span></div>
+      <p class="term-out">
+        My dissertation, MedMonitor Intelligence, was an iOS app for cardiovascular risk prediction where
+        security and privacy were foundational. I implemented encrypted local storage, biometric
+        authentication and privacy-by-design controls to protect sensitive health data under UK GDPR.
       </p>
-      <p>
-        I'm currently looking for entry-level SOC analyst or GRC roles, where I can apply my
-        analytical background from mathematics and my hands-on experience protecting sensitive
-        data to real-world security problems.
+
+      <div class="term-line"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="cmd">cat why_security.txt</span></div>
+      <p class="term-out">
+        Working with realistic healthcare data showed me what is truly at stake: as medical records move
+        online, the risk to patient privacy grows. Encryption, credential hashing and biometric access
+        became core design decisions for me, not afterthoughts.
       </p>
+
+      <div class="term-line"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="cmd">cat goals.txt</span></div>
+      <p class="term-out">
+        I want to help defend the critical systems people rely on, especially in healthcare and finance,
+        where a breach costs patient and customer trust, not just downtime.
+      </p>
+
+      <div class="term-line"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="cmd">./status --job-search</span></div>
+      <p class="term-out">
+        <span class="hl">[OPEN]</span> Seeking entry-level <strong>SOC analyst</strong> and <strong>GRC</strong> roles, applying my
+        analytical background from mathematics and hands-on experience protecting sensitive data.
+      </p>
+
+      <div class="term-line term-end"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="term-cursor"></span></div>
     </div>
   </div>
 </div>
@@ -982,9 +1041,44 @@
 </footer>
 
 <script>
+  let aboutPlayed = false;
   function openAboutModal() {
     document.getElementById('about-modal').classList.add('open');
     document.body.style.overflow = 'hidden';
+    if (!aboutPlayed) { aboutPlayed = true; playAboutTerminal(); }
+  }
+
+  // Types each command in the About terminal, then reveals its output (first open only).
+  function playAboutTerminal() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const body = document.querySelector('#about-modal .term-body');
+    const lines = [...body.querySelectorAll('.term-line')];
+    const outs = [...body.querySelectorAll('.term-out')];
+    const cmds = lines.map((l) => l.querySelector('.cmd'));
+    const texts = cmds.map((c) => (c ? c.textContent : ''));
+    lines.slice(1).forEach((l) => l.classList.add('term-hidden'));
+    outs.forEach((o) => o.classList.add('term-hidden'));
+    cmds.forEach((c) => { if (c) c.textContent = ''; });
+
+    let i = 0;
+    (function next() {
+      if (i >= lines.length) return;
+      const line = lines[i], cmd = cmds[i], text = texts[i];
+      line.classList.remove('term-hidden');
+      if (!cmd) return;                       // final prompt with blinking cursor
+      let n = 0;
+      const t = setInterval(() => {
+        cmd.textContent = text.slice(0, ++n);
+        if (n >= text.length) {
+          clearInterval(t);
+          setTimeout(() => {
+            if (outs[i]) outs[i].classList.remove('term-hidden');
+            i++;
+            setTimeout(next, 260);
+          }, 180);
+        }
+      }, 38);
+    })();
   }
   function closeAboutModal() {
     document.getElementById('about-modal').classList.remove('open');
