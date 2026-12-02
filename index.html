@@ -994,6 +994,17 @@
     if (e.key === 'Escape') closeAboutModal();
   });
 
+  // On a page refresh, always start at the top (links like index.html#projects still work normally).
+  (function () {
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type === 'reload') {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo(0, 0);
+      window.addEventListener('load', () => window.scrollTo(0, 0));
+    }
+  })();
+
   // Section headings type out like terminal input the first time they scroll into view.
   (function () {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
