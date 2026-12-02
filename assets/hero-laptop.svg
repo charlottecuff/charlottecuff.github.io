@@ -1,5 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" role="img" aria-labelledby="t">
   <title id="t">Laptop showing a secure terminal with a locked padlock and shield</title>
+  <style>
+    /* Code lines type in one after another, hold, then reset */
+    .line { transform-box: fill-box; transform-origin: left center; animation: type 6s ease-out infinite; }
+    .l1 { animation-delay: 0.2s; } .l2 { animation-delay: 0.45s; } .l3 { animation-delay: 0.7s; }
+    .l4 { animation-delay: 0.95s; } .l5 { animation-delay: 1.2s; } .l6 { animation-delay: 1.45s; }
+    .l7 { animation-delay: 1.7s; }
+    @keyframes type {
+      0%   { transform: scaleX(0); opacity: 0.4; }
+      8%   { transform: scaleX(1); opacity: 1; }
+      85%  { transform: scaleX(1); opacity: 1; }
+      95%, 100% { transform: scaleX(0); opacity: 0.4; }
+    }
+
+    /* Blinking terminal cursor */
+    .cursor { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Scan line sweeping down the screen */
+    .scan { animation: scan 3.5s linear infinite; }
+    @keyframes scan {
+      0%   { transform: translateY(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(250px); opacity: 0; }
+    }
+
+    /* Padlock shackle drops shut once on load */
+    .shackle { animation: lock 0.9s cubic-bezier(.5,1.6,.5,1) 0.6s both; }
+    @keyframes lock { from { transform: translateY(-22px); } to { transform: translateY(0); } }
+
+    /* Check badge pops in after locking, then pulses gently */
+    .badge { transform-box: fill-box; transform-origin: center; animation: pop 0.5s ease-out 1.4s both, pulse 2.4s ease-in-out 2s infinite; }
+    @keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.15); } to { transform: scale(1); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+    /* Shield outline and screen glow breathe */
+    .shield-edge { animation: edge 3s ease-in-out infinite; }
+    @keyframes edge { 0%, 100% { stroke-opacity: 0.35; } 50% { stroke-opacity: 0.9; } }
+    .glow { animation: breathe 4s ease-in-out infinite; }
+    @keyframes breathe { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+    /* Respect visitors who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
   <defs>
     <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#1f7a12"/>
@@ -13,27 +59,31 @@
       <stop offset="0" stop-color="#14356f"/>
       <stop offset="1" stop-color="#0a1c44"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+    <radialGradient id="glowGrad" cx="0.5" cy="0.45" r="0.6">
       <stop offset="0" stop-color="#91E71E" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#91E71E" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#91E71E" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#c8ff7a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#91E71E" stop-opacity="0"/>
+    </linearGradient>
     <clipPath id="screenClip"><rect x="112" y="62" width="416" height="262" rx="10"/></clipPath>
   </defs>
 
   <!-- lid -->
   <rect x="88" y="30" width="464" height="318" rx="22" fill="url(#body)" stroke="#2a4f94" stroke-width="2"/>
-  <!-- camera notch -->
   <path d="M290 30h60l-6 16h-48z" fill="#1d3f80"/>
   <circle cx="320" cy="38" r="4" fill="#0a1734"/>
 
   <!-- screen -->
   <rect x="112" y="62" width="416" height="262" rx="10" fill="url(#screen)"/>
   <g clip-path="url(#screenClip)">
-    <rect x="112" y="62" width="416" height="262" fill="url(#glow)"/>
-    <!-- subtle scanlines -->
+    <rect class="glow" x="112" y="62" width="416" height="262" fill="url(#glowGrad)"/>
     <g stroke="#91E71E" stroke-opacity="0.06" stroke-width="2">
       <path d="M112 90h416M112 118h416M112 146h416M112 174h416M112 202h416M112 230h416M112 258h416M112 286h416M112 314h416"/>
     </g>
+    <rect class="scan" x="112" y="62" width="416" height="26" fill="url(#scanGrad)"/>
   </g>
   <!-- title bar -->
   <path d="M112 72a10 10 0 0 1 10-10h396a10 10 0 0 1 10 10v20H112z" fill="#91E71E"/>
@@ -43,30 +93,30 @@
 
   <!-- code lines -->
   <g fill="#91E71E">
-    <rect x="134" y="112" width="74" height="9" rx="4.5"/>
-    <rect x="134" y="132" width="40" height="9" rx="4.5"/>
-    <rect x="134" y="152" width="92" height="9" rx="4.5"/>
-    <rect x="134" y="172" width="62" height="9" rx="4.5"/>
-    <rect x="134" y="192" width="50" height="9" rx="4.5"/>
-    <rect x="134" y="212" width="86" height="9" rx="4.5"/>
-    <rect x="134" y="232" width="58" height="9" rx="4.5"/>
+    <rect class="line l1" x="134" y="112" width="74" height="9" rx="4.5"/>
+    <rect class="line l2" x="134" y="132" width="40" height="9" rx="4.5"/>
+    <rect class="line l3" x="134" y="152" width="92" height="9" rx="4.5"/>
+    <rect class="line l4" x="134" y="172" width="62" height="9" rx="4.5"/>
+    <rect class="line l5" x="134" y="192" width="50" height="9" rx="4.5"/>
+    <rect class="line l6" x="134" y="212" width="86" height="9" rx="4.5"/>
+    <rect class="line l7" x="134" y="232" width="58" height="9" rx="4.5"/>
   </g>
-  <!-- prompt -->
+  <!-- prompt and cursor -->
   <path d="M136 276l18 12-18 12" fill="none" stroke="#91E71E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="164" y="294" width="30" height="7" rx="3.5" fill="#91E71E">
-    <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
-  </rect>
+  <rect class="cursor" x="164" y="294" width="30" height="7" rx="3.5" fill="#91E71E"/>
 
-  <!-- shield behind padlock -->
-  <path d="M400 104l92 34v62c0 58-40 98-92 118-52-20-92-60-92-118v-62z" fill="#0b4a08" stroke="#91E71E" stroke-opacity="0.55" stroke-width="3"/>
-  <!-- padlock (closed) -->
-  <path d="M368 196v-28a32 32 0 0 1 64 0v28" fill="none" stroke="#91E71E" stroke-width="14" stroke-linecap="round"/>
+  <!-- shield -->
+  <path class="shield-edge" d="M400 104l92 34v62c0 58-40 98-92 118-52-20-92-60-92-118v-62z" fill="#0b4a08" stroke="#91E71E" stroke-opacity="0.55" stroke-width="3"/>
+  <!-- padlock -->
+  <path class="shackle" d="M368 196v-28a32 32 0 0 1 64 0v28" fill="none" stroke="#91E71E" stroke-width="14" stroke-linecap="round"/>
   <rect x="346" y="192" width="108" height="92" rx="12" fill="#91E71E"/>
   <circle cx="400" cy="230" r="12" fill="#0f5a0a"/>
   <path d="M393 236h14l4 30h-22z" fill="#0f5a0a"/>
   <!-- check badge -->
-  <circle cx="470" cy="270" r="24" fill="#0a1c44" stroke="#91E71E" stroke-width="4"/>
-  <path d="M459 270l8 8 15-16" fill="none" stroke="#91E71E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="badge">
+    <circle cx="470" cy="270" r="24" fill="#0a1c44" stroke="#91E71E" stroke-width="4"/>
+    <path d="M459 270l8 8 15-16" fill="none" stroke="#91E71E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 
   <!-- hinge -->
   <rect x="120" y="348" width="400" height="20" rx="4" fill="#1d3f80"/>
@@ -79,6 +129,5 @@
     <rect x="104" y="421" width="52" height="14" rx="3"/><rect x="162" y="421" width="34" height="14" rx="3"/><rect x="202" y="421" width="34" height="14" rx="3"/><rect x="242" y="421" width="34" height="14" rx="3"/><rect x="282" y="421" width="34" height="14" rx="3"/><rect x="322" y="421" width="34" height="14" rx="3"/><rect x="362" y="421" width="34" height="14" rx="3"/><rect x="402" y="421" width="34" height="14" rx="3"/><rect x="442" y="421" width="94" height="14" rx="3"/>
     <rect x="92" y="443" width="62" height="15" rx="3"/><rect x="160" y="443" width="36" height="15" rx="3"/><rect x="202" y="443" width="236" height="15" rx="3"/><rect x="444" y="443" width="36" height="15" rx="3"/><rect x="486" y="443" width="62" height="15" rx="3"/>
   </g>
-  <!-- trackpad -->
   <rect x="262" y="466" width="116" height="14" rx="4" fill="#1d3f80"/>
 </svg>
