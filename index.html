@@ -107,6 +107,7 @@
   .hero-visual img {
     width: 100%;
     max-width: 420px;
+    height: auto;
     display: block;
     margin: 0 auto;
     filter: drop-shadow(0 18px 40px rgba(145,231,30,0.18));
@@ -572,6 +573,49 @@
     .hero .degree { font-size: 1rem; }
     section { padding: 3rem 1.25rem; }
   }
+
+  /* ---------- Phone-only layout (desktop is unaffected) ---------- */
+  @media (max-width: 600px) {
+    /* Banner: tighter, no circuit lines behind the text */
+    .hero-band {
+      background-image:
+        radial-gradient(ellipse 90% 45% at 50% 18%, rgba(145,231,30,0.14), transparent 70%),
+        radial-gradient(ellipse 80% 60% at 90% 10%, rgba(10,102,194,0.35), transparent 70%);
+    }
+    .hero { padding-top: 1.75rem; padding-bottom: 2.5rem; gap: 1.25rem; }
+    .hero-visual img { max-width: 210px; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero .degree { font-size: 0.85rem; }
+    .hero .tagline { font-size: 1rem; }
+    .hero p { font-size: 0.95rem; }
+    .hero .hero-langs { display: none; }          /* skills are covered in Core Competencies */
+    .hero .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+    .hero .btn { text-align: center; padding: 0.7rem 0.5rem; font-size: 0.82rem; }
+    .hero .btn-row > :first-child { grid-column: 1 / -1; }   /* Download CV full width */
+
+    /* Overview tiles: compact 2-column grid, titles only */
+    #overview .tile-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    #overview .tile { padding: 1rem; }
+    #overview .tile svg { width: 26px; height: 26px; margin-bottom: 0.5rem; }
+    #overview .tile h3 { font-size: 0.9rem; margin: 0; }
+    #overview .tile p { display: none; }
+
+    /* Focus tiles: slightly tighter */
+    .tile { padding: 1.1rem; }
+    .tile svg { width: 28px; height: 28px; margin-bottom: 0.6rem; }
+
+    /* About terminal: near full screen, short prompt, smaller text */
+    .modal-overlay { padding: 0.6rem; }
+    .modal.terminal { max-height: 92vh; border-radius: 10px; }
+    .term-bar .term-title { font-size: 0.7rem; margin-right: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .term-body { padding: 1rem 1rem 1.5rem; font-size: 0.8rem; line-height: 1.6; }
+    .term-line .user { display: none; }          /* prompt becomes ~/about$ */
+    .term-line { margin-top: 0.9rem; }
+  }
 </style>
 </head>
 <body>
@@ -736,39 +780,39 @@
     <div class="term-body">
       <h2 id="about-modal-title">About Charlotte Cuff</h2>
 
-      <div class="term-line"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="cmd">whoami</span></div>
+      <div class="term-line"><span class="user">charlotte@portfolio:</span><span class="path">~/about</span>$ <span class="cmd">whoami</span></div>
       <p class="term-out">
         <strong>Charlotte Cuff</strong>, BSc Mathematics and Computer Science (2:1), Nottingham Trent University.
         Focused on secure software engineering, data protection and applied machine learning.
       </p>
 
-      <div class="term-line"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="cmd">cat background.txt</span></div>
+      <div class="term-line"><span class="user">charlotte@portfolio:</span><span class="path">~/about</span>$ <span class="cmd">cat background.txt</span></div>
       <p class="term-out">
         My dissertation, MedMonitor Intelligence, was an iOS app for cardiovascular risk prediction where
         security and privacy were foundational. I implemented encrypted local storage, biometric
         authentication and privacy-by-design controls to protect sensitive health data under UK GDPR.
       </p>
 
-      <div class="term-line"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="cmd">cat why_security.txt</span></div>
+      <div class="term-line"><span class="user">charlotte@portfolio:</span><span class="path">~/about</span>$ <span class="cmd">cat why_security.txt</span></div>
       <p class="term-out">
         Working with realistic healthcare data showed me what is truly at stake: as medical records move
         online, the risk to patient privacy grows. Encryption, credential hashing and biometric access
         became core design decisions for me, not afterthoughts.
       </p>
 
-      <div class="term-line"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="cmd">cat goals.txt</span></div>
+      <div class="term-line"><span class="user">charlotte@portfolio:</span><span class="path">~/about</span>$ <span class="cmd">cat goals.txt</span></div>
       <p class="term-out">
         I want to help defend the critical systems people rely on, especially in healthcare and finance,
         where a breach costs patient and customer trust, not just downtime.
       </p>
 
-      <div class="term-line"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="cmd">./status --job-search</span></div>
+      <div class="term-line"><span class="user">charlotte@portfolio:</span><span class="path">~/about</span>$ <span class="cmd">./status --job-search</span></div>
       <p class="term-out">
         <span class="hl">[OPEN]</span> Seeking entry-level <strong>SOC analyst</strong> and <strong>GRC</strong> roles, applying my
         analytical background from mathematics and hands-on experience protecting sensitive data.
       </p>
 
-      <div class="term-line term-end"><span class="user">charlotte@portfolio</span>:<span class="path">~/about</span>$ <span class="term-cursor"></span></div>
+      <div class="term-line term-end"><span class="user">charlotte@portfolio:</span><span class="path">~/about</span>$ <span class="term-cursor"></span></div>
     </div>
   </div>
 </div>
