@@ -5,18 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MedMonitor Intelligence | Charlotte Cuff</title>
 <meta name="description" content="Project breakdown: MedMonitor Intelligence, an iOS app for cardiovascular risk prediction with privacy-by-design security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #151326;
-    --bg-alt: #1c1934;
-    --card: #1c1934;
-    --border: #322c54;
-    --text: #eceaf7;
-    --text-dim: #a19cc2;
-    --accent: #e0407a;
-    --accent-blue: #4a6fc4;
-    --accent-dim: #7a2f52;
+    /* Portfolio theme (matches index.html) */
+    --brand: #0A66C2;
+    --brand-light: #54AAFF;
+    --green: #91E71E;
+    --bg: #081526;
+    --card: #0e2038;
+    --border: #1b355a;
+    --text: #e8f0fa;
+    --text-dim: #a3b8d1;
+    --accent: #54AAFF;
+    --accent-dim: #2b5f96;
+    --heading: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    /* MedMonitor app branding, used only in the showcase panel */
+    --app-pink: #e0407a;
+    --app-purple: #1c1934;
+    --app-deep: #151029;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -33,7 +43,7 @@
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
-    background: rgba(11,15,20,0.9);
+    background: rgba(8,21,38,0.92);
     backdrop-filter: blur(6px);
     z-index: 10;
   }
@@ -45,88 +55,84 @@
     justify-content: space-between;
     padding: 1rem 1.5rem;
   }
-  nav .logo {
-    font-family: var(--mono);
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: 0.5px;
-  }
+  nav .logo { font-family: var(--mono); font-weight: 700; color: var(--text); letter-spacing: 0.5px; }
   nav .logo span { color: var(--accent); }
-  nav ul {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
-  }
-  nav ul a {
-    color: var(--text-dim);
-    font-size: 0.95rem;
-  }
+  nav ul { list-style: none; display: flex; gap: 1.5rem; }
+  nav ul a { color: var(--text-dim); font-size: 0.95rem; }
   nav ul a:hover { color: var(--accent); text-decoration: none; }
 
-  section {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 4rem 1.5rem;
-  }
+  section { max-width: 1000px; margin: 0 auto; padding: 4rem 1.5rem; }
 
-  .breadcrumb {
-    padding-top: 2.5rem;
-    padding-bottom: 0;
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    color: var(--text-dim);
-  }
+  .breadcrumb { padding-top: 2.5rem; padding-bottom: 0; font-family: var(--mono); font-size: 0.85rem; }
 
-  .hero-block {
-    padding-top: 1rem;
-  }
-  .hero-media {
+  /* Showcase panel: the only place the app's own colours appear */
+  .showcase {
+    position: relative;
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 2rem;
     align-items: center;
-    margin-bottom: 2rem;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    border-radius: 14px;
+    border: 1px solid rgba(145,231,30,0.5);
+    background:
+      radial-gradient(ellipse 70% 90% at 25% 40%, rgba(224,64,122,0.22), transparent 70%),
+      linear-gradient(135deg, var(--app-deep), var(--app-purple));
+    box-shadow: 0 14px 40px rgba(0,0,0,0.35);
   }
-  .hero-logo {
-    width: 100%;
-    border-radius: 12px;
-    background: #151029;
-    padding: 1rem;
+  .showcase::before {
+    content: "Featured";
+    position: absolute;
+    top: -11px;
+    right: 16px;
+    background: var(--green);
+    color: #0a1a30;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.55rem;
+    border-radius: 4px;
   }
+  .hero-logo { width: 100%; border-radius: 10px; }
   .hero-screenshot {
     width: 100%;
-    max-width: 220px;
+    max-width: 210px;
     justify-self: center;
     border-radius: 24px;
     box-shadow: 0 12px 40px rgba(0,0,0,0.5);
   }
   @media (max-width: 650px) {
-    .hero-media { grid-template-columns: 1fr; }
-    .hero-screenshot { max-width: 180px; }
+    .showcase { grid-template-columns: 1fr; padding: 1.5rem; }
+    .hero-screenshot { max-width: 170px; }
   }
-  .eyebrow {
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     font-family: var(--mono);
-    color: var(--accent);
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.6rem;
   }
+  .kicker::after { content: ""; height: 1px; width: 80px; background: var(--border); }
+  .hero-block .kicker { color: var(--green); }
+
   h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-family: var(--heading);
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 2.9rem);
     line-height: 1.15;
     margin-bottom: 1rem;
   }
-  .hero-block p.lede {
-    color: var(--text-dim);
-    max-width: 700px;
-    font-size: 1.1rem;
-    margin-bottom: 1.5rem;
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1.5rem;
-  }
+  .hero-block p.lede { color: var(--text-dim); max-width: 720px; font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
   .tag {
     font-family: var(--mono);
     font-size: 0.75rem;
@@ -135,92 +141,95 @@
     border-radius: 4px;
     padding: 0.15rem 0.5rem;
   }
-  .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
   .btn {
     display: inline-block;
-    padding: 0.7rem 1.4rem;
+    padding: 0.65rem 1.2rem;
     border-radius: 6px;
     font-family: var(--mono);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     border: 1px solid var(--accent);
     background: transparent;
     color: var(--accent);
     cursor: pointer;
   }
-  .btn-solid {
-    background: var(--accent);
-    color: #04120a;
-    font-weight: 700;
-  }
-  .btn-solid:hover { background: #ff6a9c; text-decoration: none; }
-  .btn-outline:hover { background: rgba(224,64,122,0.08); text-decoration: none; }
+  .btn-solid { background: var(--green); border-color: var(--green); color: #0a1a30; font-weight: 700; }
+  .btn-solid:hover { background: #a6f53a; text-decoration: none; }
+  .btn-outline:hover { background: rgba(84,170,255,0.1); text-decoration: none; }
 
   h2.section-title {
-    font-family: var(--mono);
-    font-size: 1.4rem;
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+    line-height: 1.2;
     margin-bottom: 0.5rem;
   }
-  h2.section-title::before {
-    content: "// ";
-    color: var(--accent-dim);
+  h2.section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 0.5rem;
+    background: var(--brand-light);
+    border-radius: 2px;
   }
-  .section-sub {
-    color: var(--text-dim);
-    margin-bottom: 2rem;
-    max-width: 700px;
-  }
+  .section-sub { color: var(--text-dim); margin-bottom: 2rem; max-width: 700px; }
 
-  .breakdown-section {
-    padding-top: 2.5rem;
-  }
-  .breakdown-section p {
-    color: var(--text-dim);
-    margin-bottom: 1rem;
-    max-width: 750px;
-  }
+  .breakdown-section { padding-top: 2.5rem; }
+  .breakdown-section > p { color: var(--text-dim); margin-bottom: 1rem; max-width: 750px; }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.5rem;
-  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
   }
-  .card h3 {
-    font-size: 1.05rem;
-    margin-bottom: 0.5rem;
-    color: var(--accent);
-  }
-  .card p {
-    color: var(--text-dim);
-    font-size: 0.95rem;
-    margin-bottom: 0;
-  }
+  .card:hover { border-color: var(--accent-dim); transform: translateY(-3px); }
+  .card .step { font-family: var(--mono); font-size: 0.75rem; color: var(--green); letter-spacing: 0.1em; }
+  .card h3 { font-size: 1.05rem; margin: 0.3rem 0 0.5rem; }
+  .card p { color: var(--text-dim); font-size: 0.93rem; }
+  code { font-family: var(--mono); font-size: 0.85em; color: var(--text); overflow-wrap: anywhere; }
 
-  .security-list {
-    list-style: none;
+  .security-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
   }
-  .security-list li {
-    display: flex;
-    gap: 0.75rem;
-    padding: 1rem 0;
+  .security-table th, .security-table td {
+    text-align: left;
+    padding: 0.9rem 1.1rem;
     border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 0.93rem;
   }
-  .security-list li:last-child { border-bottom: none; }
-  .security-list strong {
-    color: var(--text);
-    display: block;
-    margin-bottom: 0.25rem;
-  }
-  .security-list span.icon {
-    color: var(--accent);
+  .security-table tr:last-child td { border-bottom: none; }
+  .security-table th {
     font-family: var(--mono);
-    flex-shrink: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    background: rgba(84,170,255,0.06);
   }
+  .security-table td:first-child { color: var(--text); font-weight: 600; width: 30%; }
+  .security-table td { color: var(--text-dim); }
+
+  .callout {
+    border-left: 3px solid var(--green);
+    background: rgba(145,231,30,0.06);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    color: var(--text-dim);
+    margin-top: 1.5rem;
+    max-width: 750px;
+  }
+  .callout strong { color: var(--text); }
 
   footer {
     border-top: 1px solid var(--border);
@@ -228,18 +237,15 @@
     text-align: center;
     color: var(--text-dim);
     font-size: 0.9rem;
+    margin-top: 2rem;
   }
-  footer .socials {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-bottom: 1rem;
-    font-family: var(--mono);
-  }
+  footer .socials { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; font-family: var(--mono); }
 
   @media (max-width: 600px) {
-    nav ul { gap: 1rem; }
+    nav { flex-wrap: wrap; gap: 0.5rem; }
+    nav ul { gap: 1rem; flex-wrap: wrap; }
     section { padding: 3rem 1.25rem; }
+    .security-table td:first-child { width: 40%; }
   }
 </style>
 </head>
@@ -258,28 +264,29 @@
 </header>
 
 <section class="breadcrumb">
-  <a href="index.html">← Back to portfolio</a>
+  <a href="index.html#projects">← Back to projects</a>
 </section>
 
 <section class="hero-block">
-  <div class="hero-media">
+  <div class="showcase">
     <img class="hero-logo" src="assets/medmonitor-logo.png" alt="MedMonitor Intelligence logo">
     <img class="hero-screenshot" src="assets/medmonitor-screenshot.png" alt="MedMonitor Intelligence sign-in screen">
   </div>
-  <div class="eyebrow">Project breakdown</div>
+  <div class="kicker">Project breakdown · Dissertation</div>
   <h1>MedMonitor Intelligence</h1>
   <p class="lede">
-    An iOS app for cardiovascular risk prediction, combining on-device machine learning with
-    a privacy-by-design architecture built to handle sensitive health data safely under UK GDPR.
+    An iOS app that estimates a user's risk of cardiovascular disease on the device, explains each
+    prediction, and was designed around UK GDPR from the start to protect sensitive health data.
   </p>
   <div class="tags">
     <span class="tag">Swift</span>
-    <span class="tag">Python</span>
+    <span class="tag">SwiftUI</span>
     <span class="tag">Core ML</span>
     <span class="tag">LightGBM</span>
     <span class="tag">SHAP</span>
     <span class="tag">CryptoKit</span>
-    <span class="tag">Data Privacy</span>
+    <span class="tag">Keychain</span>
+    <span class="tag">UK GDPR</span>
   </div>
   <div class="btn-row">
     <a class="btn btn-solid" href="https://github.com/charlottecuff/medmonitor-intelligence" target="_blank" rel="noopener">View on GitHub →</a>
@@ -288,102 +295,84 @@
 </section>
 
 <section class="breakdown-section">
-  <h2 class="section-title">overview</h2>
-  <p class="section-sub"></p>
+  <div class="kicker">Summary</div>
+  <h2 class="section-title">Overview</h2>
   <p>
-    MedMonitor Intelligence is my dissertation project: an iOS application that estimates a user's
-    cardiovascular risk using an on-device machine learning model, and explains that prediction in
-    plain language so the result is actually useful to the person reading it. The goal was to show
-    that a health app can be both genuinely intelligent and rigorously secure — that the two aren't
-    a trade-off.
+    MedMonitor Intelligence was my final-year dissertation project at Nottingham Trent University. It
+    estimates a user's cardiovascular risk with a machine-learning model that runs entirely on the
+    iPhone, and explains each result in plain language so it is useful to the person reading it.
   </p>
   <p>
-    Because the app handles sensitive health data, security and privacy weren't bolted on afterwards —
-    they shaped the architecture from the first design decision.
+    Because the app handles special category health data, security and privacy shaped the
+    architecture from the first design decision rather than being added at the end.
   </p>
 </section>
 
 <section class="breakdown-section">
-  <h2 class="section-title">how it works</h2>
-  <p class="section-sub">The pipeline from raw health data to an explained risk score.</p>
+  <div class="kicker">Architecture</div>
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-sub">From raw health data to an explained risk score.</p>
   <div class="grid">
     <div class="card">
-      <h3>01 · Model training</h3>
-      <p>A LightGBM gradient-boosted model was trained on cardiovascular risk factors, then converted to Core ML so inference runs fully on-device — patient data never has to leave the phone to get a prediction.</p>
+      <div class="step">01</div>
+      <h3>Model training</h3>
+      <p>Logistic regression, random forest and LightGBM were compared on a public, anonymised dataset of 70,000 records. The chosen LightGBM model was converted to Core ML so predictions run on the device.</p>
     </div>
     <div class="card">
-      <h3>02 · Explainability</h3>
-      <p>SHAP values are computed to break down which factors drove a given prediction, so the app can show users and clinicians why a score was produced, not just the number itself.</p>
+      <div class="step">02</div>
+      <h3>Explainability</h3>
+      <p>SHAP values show which factors, such as blood pressure, cholesterol or activity, drove each prediction, so users see why a score was produced and not just the number.</p>
     </div>
     <div class="card">
-      <h3>03 · Secure storage</h3>
-      <p>Health records are encrypted at rest using Core Data encryption, so data on the device is protected even if the underlying storage is accessed directly.</p>
+      <div class="step">03</div>
+      <h3>Secure storage</h3>
+      <p>The Core Data store uses iOS file protection (<code>FileProtectionType.complete</code>), so health records are encrypted whenever the device is locked.</p>
     </div>
     <div class="card">
-      <h3>04 · Access control</h3>
-      <p>Biometric authentication (Face ID / Touch ID) gates access to the app, with strict session timeouts to reduce the window of exposure if a device is left unlocked.</p>
+      <div class="step">04</div>
+      <h3>Access control</h3>
+      <p>Face ID / Touch ID protects the app, and sessions end automatically after five minutes of inactivity.</p>
     </div>
   </div>
 </section>
 
 <section class="breakdown-section">
-  <h2 class="section-title">security &amp; privacy design</h2>
-  <p class="section-sub">The safeguards built in from the start, and why they mattered.</p>
-  <ul class="security-list">
-    <li>
-      <span class="icon">→</span>
-      <div>
-        <strong>Encrypted local storage</strong>
-        Health data is encrypted at rest via Core Data encryption, so a compromised or stolen device doesn't expose raw patient records.
-      </div>
-    </li>
-    <li>
-      <span class="icon">→</span>
-      <div>
-        <strong>Credential hashing with CryptoKit</strong>
-        User credentials are never stored in plaintext — CryptoKit handles hashing so a data leak doesn't equal a credential leak.
-      </div>
-    </li>
-    <li>
-      <span class="icon">→</span>
-      <div>
-        <strong>Biometric authentication</strong>
-        Access to health data is gated behind Face ID / Touch ID rather than a password alone, reducing the risk from weak or reused credentials.
-      </div>
-    </li>
-    <li>
-      <span class="icon">→</span>
-      <div>
-        <strong>Session timeouts</strong>
-        Sessions expire after inactivity, limiting how long an unattended, unlocked device stays a viable attack surface.
-      </div>
-    </li>
-    <li>
-      <span class="icon">→</span>
-      <div>
-        <strong>UK GDPR alignment</strong>
-        Data minimisation, on-device processing, and encryption were chosen specifically to meet the compliance bar for handling special category (health) data.
-      </div>
-    </li>
-  </ul>
+  <div class="kicker">Security</div>
+  <h2 class="section-title">Security and Privacy Design</h2>
+  <p class="section-sub">The safeguards built in from the start, and why they matter.</p>
+  <table class="security-table">
+    <thead><tr><th>Control</th><th>How it was implemented</th></tr></thead>
+    <tbody>
+      <tr><td>Credential storage</td><td>Passwords are hashed with CryptoKit (HMAC-SHA256) using a unique salt per user. Salts and hashes are stored in the iOS Keychain, accessible only when the device is unlocked.</td></tr>
+      <tr><td>Encryption at rest</td><td>Health records are protected with <code>FileProtectionType.complete</code>, so a lost or stolen locked device does not expose them.</td></tr>
+      <tr><td>Biometric authentication</td><td>Face ID / Touch ID via the LocalAuthentication framework, reducing reliance on passwords alone.</td></tr>
+      <tr><td>Session timeouts</td><td>Automatic sign-out after five minutes of inactivity limits exposure on an unattended device.</td></tr>
+      <tr><td>Data minimisation</td><td>All processing and inference happen on the device; no health data is sent to a server.</td></tr>
+      <tr><td>Governance</td><td>A Data Protection Impact Assessment, with the design reviewed against UK GDPR and the NHS Digital Technology Assessment Criteria (DTAC).</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>What I would improve:</strong> HMAC-SHA256 is fast to compute, which helps an attacker
+    brute-force stolen hashes. I would move to a deliberately slow key-derivation function such as
+    PBKDF2 with a high iteration count, or Argon2.
+  </div>
 </section>
 
 <section class="breakdown-section">
-  <h2 class="section-title">what I learned</h2>
-  <p class="section-sub"></p>
+  <div class="kicker">Reflection</div>
+  <h2 class="section-title">What I Learned</h2>
   <p>
-    Working with realistic health data made the stakes of security concrete rather than theoretical —
-    a vulnerability here isn't just downtime, it's a breach of someone's most sensitive personal
-    information. This project is what pulled me toward cybersecurity: it reframed security not as a
-    checklist added at the end, but as a design constraint that has to be present from the first
-    line of code.
+    Working with realistic health data made the stakes of security concrete. A vulnerability here is
+    not just downtime; it is a breach of someone's most sensitive personal information. This project
+    is what drew me towards cyber security: it showed me that security is a design constraint from the
+    first line of code, not a checklist at the end.
   </p>
 </section>
 
 <footer>
   <div class="socials">
     <a href="https://github.com/charlottecuff" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/charlotte-a-cuff" target="_blank" rel="noopener">LinkedIn</a>
     <a href="mailto:charlotte.a.cuff@outlook.com">Email</a>
   </div>
   <p>&copy; 2026 Charlotte Cuff. Built with HTML &amp; CSS.</p>
