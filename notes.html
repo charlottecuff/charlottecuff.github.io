@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Charlotte Cuff | Study Notes</title>
+<title>Charlotte Cuff | Learning Log</title>
 <meta name="description" content="Cyber security study notes from TryHackMe, written in my own words and updated as I learn.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,9 +149,9 @@
 </header>
 
 <div class="page-head">
-  <div class="kicker">$ cat notes/*.md</div>
-  <h1>Study Notes</h1>
-  <p>My notes from TryHackMe learning paths, written as I go and updated daily. They cover concepts and commands in my own words, not room answers.</p>
+  <div class="kicker">$ tail -f learning-log</div>
+  <h1>Learning Log</h1>
+  <p>What I learn in each TryHackMe room, summarised in my own words and updated as I go. My full study notes are private and available on request.</p>
 </div>
 
 <div class="layout">
@@ -163,12 +163,12 @@
 </div>
 
 <footer>
-  Source: <a href="https://github.com/charlottecuff/cybersecurity-notes" target="_blank" rel="noopener">github.com/charlottecuff/cybersecurity-notes</a>
+  Source: <a href="https://github.com/charlottecuff/cybersecurity-learning-log" target="_blank" rel="noopener">github.com/charlottecuff/cybersecurity-learning-log</a>
 </footer>
 
 <script>
   // Notes are read live from the public GitHub repo, so this page updates whenever the notes are pushed.
-  const REPO = 'charlottecuff/cybersecurity-notes';
+  const REPO = 'charlottecuff/cybersecurity-learning-log';
   const BRANCH = 'main';
   const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`;
   const enc = p => p.split('/').map(encodeURIComponent).join('/');
@@ -208,7 +208,7 @@
 
   function buildToc() {
     const toc = document.getElementById('toc');
-    if (!notes.length) { toc.innerHTML = '<p class="status">No notes yet.</p>'; return; }
+    if (!notes.length) { toc.innerHTML = '<p class="status">First entries coming soon.</p>'; return; }
     const groups = {};
     notes.forEach(p => {
       const parts = p.split('/');
@@ -268,7 +268,7 @@
       notes = files.filter(p => p.endsWith('.md') && p !== 'README.md').sort();
       buildToc();
       if (notes.length) route();
-      else document.getElementById('note').innerHTML = '<p class="status">No notes yet.</p>';
+      else document.getElementById('note').innerHTML = '<p class="status">I am working through TryHackMe Cyber Security 101 now. Summaries of each room will appear here as I finish them.</p>';
     } catch (e) {
       document.getElementById('toc').innerHTML = '';
       document.getElementById('note').innerHTML =
