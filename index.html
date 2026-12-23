@@ -725,13 +725,14 @@
       <div class="current-project-status"><span class="status-dot"></span> In progress</div>
       <h3>SOC Detection Lab</h3>
       <p class="desc">
-        A home security operations lab built in UTM. Windows (with Sysmon) and Ubuntu endpoints send
-        their logs to a Wazuh SIEM, and I attack them from Kali Linux on an isolated network.
+        A home security operations lab I am building from three physical machines: an Ubuntu server
+        running the Wazuh SIEM, a Windows 11 endpoint with Sysmon plus an Ubuntu VM as victims, and
+        Kali Linux on my Mac as the attacker.
       </p>
       <p class="desc">
         For each attack, such as SSH brute force, network scanning, malicious PowerShell or persistence
-        via scheduled tasks, I check what the SIEM detects, write custom rules for what it misses, and
-        document a full SOC-style investigation mapped to MITRE ATT&amp;CK.
+        via scheduled tasks, I will check what the SIEM detects, write custom rules for what it misses,
+        and document a full SOC-style investigation mapped to MITRE ATT&amp;CK.
       </p>
       <div class="tags">
         <span class="tag">Wazuh</span>
@@ -741,6 +742,7 @@
         <span class="tag">MITRE ATT&amp;CK</span>
       </div>
       <div class="card-links">
+        <a href="lab.html">Read Write-up →</a>
         <a href="https://github.com/charlottecuff/soc-detection-lab" target="_blank" rel="noopener">GitHub →</a>
       </div>
     </div>

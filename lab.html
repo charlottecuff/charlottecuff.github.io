@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charlotte Cuff | SOC Detection Lab</title>
+<meta name="description" content="Cyber security study notes from TryHackMe, written in my own words and updated as I learn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<style>
+  :root {
+    --brand: #0A66C2;
+    --brand-light: #54AAFF;
+    --green: #91E71E;
+    --bg: #081526;
+    --bg-alt: #0c1d33;
+    --card: #0e2038;
+    --border: #1b355a;
+    --text: #e8f0fa;
+    --text-dim: #a3b8d1;
+    --accent: #54AAFF;
+    --heading: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(8,21,38,0.92);
+    backdrop-filter: blur(6px);
+  }
+  nav {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.5rem;
+  }
+  nav .logo { font-family: var(--mono); font-weight: 700; color: var(--text); letter-spacing: 0.5px; }
+  nav .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 1.5rem; }
+  nav ul a { color: var(--text-dim); font-size: 0.95rem; }
+  nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+  .page-head { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 1rem; }
+  .kicker { font-family: var(--mono); color: var(--green); font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .page-head h1 { font-family: var(--heading); font-size: 2rem; }
+  .page-head p { color: var(--text-dim); max-width: 720px; margin-top: 0.5rem; }
+
+  .layout {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem;
+    padding: 1rem 1.5rem 4rem;
+  }
+  aside {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1rem; align-self: start; position: sticky; top: 5rem;
+    max-height: calc(100vh - 6rem); overflow-y: auto;
+  }
+  aside h2 { font-family: var(--heading); font-size: 0.95rem; color: var(--text); margin: 0.6rem 0 0.3rem; }
+  aside h2:first-child { margin-top: 0; }
+  aside h3 { font-family: var(--mono); font-size: 0.8rem; color: var(--text-dim); margin: 0.6rem 0 0.2rem; font-weight: 400; }
+  aside ul { list-style: none; }
+  aside li a {
+    display: block; padding: 0.3rem 0.6rem; border-radius: 6px;
+    color: var(--text-dim); font-size: 0.92rem;
+  }
+  aside li a:hover { background: var(--bg-alt); color: var(--text); text-decoration: none; }
+  aside li a.active { background: rgba(84,170,255,0.12); color: var(--accent); }
+
+  article {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 2rem 2.25rem; min-width: 0;
+  }
+  .meta { font-family: var(--mono); font-size: 0.8rem; color: var(--text-dim); margin-bottom: 1rem; }
+  .meta a { color: var(--text-dim); text-decoration: underline; }
+
+  /* Rendered note, styled like a clean Obsidian reading view */
+  .note h1 { font-family: var(--heading); font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .note h2, .note h3, .note h4 {
+    font-family: var(--heading); color: var(--brand-light);
+    margin: 1.8rem 0 0.6rem;
+  }
+  .note h2 { font-size: 1.35rem; }
+  .note h3 { font-size: 1.15rem; }
+  .note p { margin: 0.7rem 0; }
+  .note ul, .note ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+  .note li { margin: 0.2rem 0; }
+  .note strong { color: #fff; }
+  .note blockquote {
+    border-left: 3px solid var(--green); background: var(--bg-alt);
+    padding: 0.6rem 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; color: var(--text-dim);
+  }
+  .note code {
+    font-family: var(--mono); font-size: 0.88em;
+    background: var(--bg-alt); border: 1px solid var(--border);
+    padding: 0.1rem 0.35rem; border-radius: 4px; color: var(--green);
+  }
+  .note pre {
+    background: #050e1b; border: 1px solid var(--border); border-radius: 8px;
+    padding: 1rem; overflow-x: auto; margin: 1rem 0;
+  }
+  .note pre code { background: none; border: 0; padding: 0; color: var(--text); }
+  .note .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  .note table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  .note th, .note td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  .note th { background: var(--bg-alt); color: var(--brand-light); font-family: var(--heading); font-weight: 600; }
+  .note tr:nth-child(even) td { background: rgba(12,29,51,0.5); }
+  .note img { max-width: 100%; border-radius: 8px; margin: 0.8rem 0; display: block; }
+  .note hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+  .status { color: var(--text-dim); }
+
+  footer {
+    border-top: 1px solid var(--border); text-align: center;
+    padding: 2rem 1.5rem; color: var(--text-dim); font-size: 0.9rem;
+  }
+
+  @media (max-width: 760px) {
+    nav ul { gap: 1rem; }
+    .layout { grid-template-columns: 1fr; padding: 1rem 16px 3rem; }
+    .page-head { padding: 2rem 16px 0.5rem; }
+    aside { position: static; max-height: none; }
+    article { padding: 1.25rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Charlotte<span> Cuff</span> Portfolio</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#current-project">Current Work</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-head">
+  <div class="kicker">$ cat soc-lab/docs</div>
+  <h1>SOC Detection Lab</h1>
+  <p>Design notes, build notes and investigation write-ups from my home SOC lab, where I attack my own machines and detect the activity in Wazuh. Updated as each phase is built.</p>
+</div>
+
+<div class="layout">
+  <aside id="toc"><p class="status">Loading lab notes…</p></aside>
+  <article>
+    <div class="meta" id="meta"></div>
+    <div class="note" id="note"><p class="status">Loading…</p></div>
+  </article>
+</div>
+
+<footer>
+  Source: <a href="https://github.com/charlottecuff/soc-detection-lab" target="_blank" rel="noopener">github.com/charlottecuff/soc-detection-lab</a>
+</footer>
+
+<script>
+  // Lab notes are read live from the public GitHub repo, so this page updates whenever the notes are pushed.
+  const REPO = 'charlottecuff/soc-detection-lab';
+  const BRANCH = 'main';
+  const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`;
+  const enc = p => p.split('/').map(encodeURIComponent).join('/');
+
+  let files = [];   // every file path in the repo
+  let notes = [];   // markdown note paths in docs/ and investigations/ (not READMEs or templates)
+  const GROUPS = { docs: 'Design and build', investigations: 'Investigations', detections: 'Detections' };
+
+  marked.setOptions({ gfm: true, breaks: true });
+
+  // Convert Obsidian syntax to standard Markdown before rendering
+  function obsidianToMarkdown(md, notePath) {
+    const dir = notePath.includes('/') ? notePath.slice(0, notePath.lastIndexOf('/') + 1) : '';
+    // Leading tabs (Obsidian indentation) would otherwise become code blocks
+    md = md.replace(/^\t+/gm, t => '  '.repeat(t.length));
+    // End a table where its rows stop (Obsidian does this; standard Markdown needs a blank line)
+    md = md.split('\n').reduce((out, line) => {
+      const prev = out[out.length - 1];
+      if (prev !== undefined && /^\s*\|/.test(prev) && line.trim() && !/^\s*\|/.test(line)) out.push('');
+      out.push(line);
+      return out;
+    }, []).join('\n');
+    // Embedded images: ![[Pasted image.png]] or ![[image.png|300]]
+    md = md.replace(/!\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g, (m, name) => {
+      const hit = files.find(f => f === dir + name || f.endsWith('/' + name) || f === name);
+      return hit ? `![${name}](${RAW + enc(hit)})` : '';
+    });
+    // Links to other notes: [[Note]] or [[Note|label]]
+    md = md.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, name, label) => {
+      const hit = notes.find(n => n.endsWith('/' + name + '.md') || n === name + '.md');
+      return hit ? `[${label || name}](#${enc(hit)})` : (label || name);
+    });
+    // Relative image links: ![](image.png)
+    md = md.replace(/!\[([^\]]*)\]\((?!https?:)([^)]+)\)/g, (m, alt, src) =>
+      `![${alt}](${RAW + enc(decodeURIComponent(dir + src))})`);
+    return md;
+  }
+
+  function buildToc() {
+    const toc = document.getElementById('toc');
+    if (!notes.length) { toc.innerHTML = '<p class="status">First write-ups coming soon.</p>'; return; }
+    const groups = {};
+    notes.forEach(p => {
+      const parts = p.split('/');
+      const top = GROUPS[parts[0]] || parts[0];
+      const sub = parts.length > 2 ? parts.slice(1, -1).join(' / ') : '';
+      ((groups[top] ||= {})[sub] ||= []).push(p);
+    });
+    let html = '';
+    for (const [top, subs] of Object.entries(groups)) {
+      html += `<h2>${top}</h2>`;
+      for (const [sub, list] of Object.entries(subs)) {
+        if (sub) html += `<h3>${sub}</h3>`;
+        html += '<ul>' + list.map(p => {
+          const title = p.split('/').pop().replace(/\.md$/, '');
+          return `<li><a href="#${enc(p)}" data-path="${p}">${title}</a></li>`;
+        }).join('') + '</ul>';
+      }
+    }
+    toc.innerHTML = html;
+  }
+
+  async function showNote(path) {
+    const noteEl = document.getElementById('note');
+    const metaEl = document.getElementById('meta');
+    document.querySelectorAll('aside a').forEach(a => a.classList.toggle('active', a.dataset.path === path));
+    noteEl.innerHTML = '<p class="status">Loading…</p>';
+    try {
+      const res = await fetch(RAW + enc(path));
+      if (!res.ok) throw new Error(res.status);
+      const md = await res.text();
+      const title = path.split('/').pop().replace(/\.md$/, '');
+      const startsWithH1 = /^#\s/.test(md.trimStart());
+      const html = DOMPurify.sanitize(marked.parse((startsWithH1 ? '' : `# ${title}\n\n`) + obsidianToMarkdown(md, path)));
+      noteEl.innerHTML = html;
+      noteEl.querySelectorAll('table').forEach(t => {
+        const w = document.createElement('div'); w.className = 'table-wrap';
+        t.parentNode.insertBefore(w, t); w.appendChild(t);
+      });
+      metaEl.innerHTML = `${path.split('/').slice(0, -1).join(' / ')} · <a href="https://github.com/${REPO}/blob/${BRANCH}/${enc(path)}" target="_blank" rel="noopener">view on GitHub</a>`;
+      document.title = `${title} | Charlotte Cuff SOC Lab`;
+    } catch (e) {
+      noteEl.innerHTML = '<p class="status">Could not load this note. Try refreshing, or view it on GitHub.</p>';
+    }
+  }
+
+  function route() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    showNote(notes.includes(hash) ? hash : notes[0]);
+  }
+
+  (async () => {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`);
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      files = data.tree.filter(t => t.type === 'blob').map(t => t.path);
+      notes = files.filter(p => /^(docs|investigations|detections)\//.test(p) && p.endsWith('.md') && !/(^|\/)(README|TEMPLATE)\.md$/.test(p))
+        .sort((a, b) => Object.keys(GROUPS).indexOf(a.split('/')[0]) - Object.keys(GROUPS).indexOf(b.split('/')[0]) || a.localeCompare(b));
+      buildToc();
+      if (notes.length) route();
+      else document.getElementById('note').innerHTML = '<p class="status">The lab is being built now. Write-ups will appear here as each phase is finished.</p>';
+    } catch (e) {
+      document.getElementById('toc').innerHTML = '';
+      document.getElementById('note').innerHTML =
+        `<p class="status">The lab notes could not be loaded right now. <a href="https://github.com/${REPO}">View them on GitHub</a>.</p>`;
+    }
+  })();
+  window.addEventListener('hashchange', route);
+</script>
+</body>
+</html>
